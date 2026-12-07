@@ -1,0 +1,59 @@
+// Cloudflare Worker configuration. Replace REPLACE_WITH_D1_DATABASE_ID after
+// running `npx wrangler d1 create freelance_leads` (see README, step 3).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "freelance-leads",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Dashboard static files. The Worker runs first so it can apply auth and
+  // security headers before any asset is returned.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "freelance_leads",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Workers AI binding (10,000 free Neurons/day per account at time of writing).
+  "ai": { "binding": "AI" },
+
+  // One cron trigger (Free plan allows 5 per account). Every 15 minutes the
+  // Worker runs small, checkpointed batches of whichever jobs are due.
+  "triggers": { "crons": ["*/15 * * * *"] },
+
+  // OPTIONAL owner notification email via Cloudflare Email Routing (free to a
+  // verified destination address). Uncomment only after Email Routing is
+  // enabled on your domain and itsdevsarun@gmail.com is a verified destination
+  // (README step 8). Also set NOTIFY_FROM below.
+  // "send_email": [
+  //   { "name": "OWNER_MAIL", "destination_address": "itsdevsarun@gmail.com" }
+  // ],
+
+  // Non-secret configuration. Secrets go in `wrangler secret put` (README).
+  "vars": {
+    "OWNER_NAME": "Arun",
+    "OWNER_EMAIL": "itsdevsarun@gmail.com",
+    "PORTFOLIO_URL": "https://devsarun.io/",
+    // Your numeric Telegram user ID (not @username). Set before deploy.
+    "TELEGRAM_OWNER_ID": "REPLACE_WITH_YOUR_TELEGRAM_NUMERIC_ID",
+    // Sender for owner notifications through OWNER_MAIL. Must be an address on
+    // a domain with Cloudflare Email Routing enabled, e.g. alerts@yourdomain.com.
+    "NOTIFY_FROM": "",
+    // Optional Cloudflare Access (direct-browser protection). Leave empty to
+    // use Telegram magic-link login only.
+    "ACCESS_TEAM_DOMAIN": "",
+    "ACCESS_AUD": ""
+  },
+
+  "observability": { "enabled": true }
+}

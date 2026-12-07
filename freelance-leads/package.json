@@ -1,0 +1,25 @@
+{
+  "name": "freelance-leads",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Single-owner serverless lead discovery, outreach and qualification system for Arun (devsarun.io). Cloudflare Workers + D1 + Telegram.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --experimental-sqlite --no-warnings --test test/*.test.ts",
+    "db:migrate:local": "wrangler d1 migrations apply freelance_leads --local",
+    "db:migrate:remote": "wrangler d1 migrations apply freelance_leads --remote",
+    "db:seed:local": "wrangler d1 execute freelance_leads --local --file=./seed/sample-data.sql",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "gen-key": "node scripts/gen-key.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "preview:local": "node --experimental-strip-types --experimental-sqlite --no-warnings scripts/local-preview.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "wrangler": "^4.0.0"
+  }
+}

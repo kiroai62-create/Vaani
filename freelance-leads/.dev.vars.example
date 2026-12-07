@@ -1,0 +1,8 @@
+# Copy to .dev.vars for `wrangler dev` (local only). .dev.vars is git-ignored.
+# Generate values with: npm run gen-key
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_WEBHOOK_SECRET=
+SECRETS_ENCRYPTION_KEY=
+SESSION_SIGNING_KEY=
+# Only during key rotation:
+# SECRETS_ENCRYPTION_KEY_PREVIOUS=
